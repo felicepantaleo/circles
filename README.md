@@ -128,6 +128,54 @@ adding it permanently to the web server.
 
 The metric, grouping and colour style can be changed directly on the web page.
 
+## Datasets with dimensions
+
+A dataset can have a list `dimensions` and a list `ring_order`. Each module then
+has an object `dims` with one value for each dimension, and a `source`
+(`measured` or `estimated`). An example is `web/data/example_rings.json`.
+```json
+{
+  "resources": [
+    {"name": "core_hours", "description": "core-hours", "unit": "core-h", "title": "Core-hours"},
+    {"name": "khs23_years", "description": "CPU power used", "unit": "kHS23*y", "title": "Power"}
+  ],
+  "dimensions": ["year", "step", "subsystem", "package", "source"],
+  "ring_order": ["subsystem", "step", "package"],
+  "total": {"label": "CMS offline CPU 2026", "type": "Job", "core_hours": 10.0, "khs23_years": 0.0000114},
+  "modules": [
+    {"type": "OscarMTProducer", "label": "g4SimHits", "core_hours": 10.0, "khs23_years": 0.0000114,
+     "source": "estimated",
+     "dims": {"year": "2026", "step": "GEN-SIM", "subsystem": "SIM",
+              "package": "SimG4Core/Application", "source": "estimated"},
+     "group": "SIM|GEN-SIM|SimG4Core/Application"}
+  ]
+}
+```
+
+For such a dataset the page does these things:
+  - The menus "Ring 1" to "Ring 4" select the dimension of each ring, from the
+    centre out. The module type is the next ring, and the module label is the
+    outer ring. A module without a value for a dimension goes to "not set".
+  - The URL parameter `rings` holds the ring order, for example
+    `rings=subsystem,step,package`. The page ignores unknown and repeated names.
+    Without a valid name, the page uses `ring_order` of the dataset.
+  - The "Groups" menu is disabled.
+  - The values show three significant digits. The tooltip shows the share of the
+    total and the source of the value.
+  - The metric menu shows the title and the unit of each resource, for example
+    "Power (kHS23*y)". The URL parameter `resource` selects a metric by its
+    name, for example `resource=khs23_years`.
+  - The colour style `oc_profile` gives a colour to the inner ring. It has one
+    colour for each known value of the dimensions.
+
+A dataset without `dimensions` shows as before. If a module of such a dataset
+has a string `group`, the page uses it as the ring path, split at `|`.
+
+The functions for the ring order are in `web/rings.js`. To run their tests:
+```bash
+node --test test/
+```
+
 
 # Working with JSON files
 

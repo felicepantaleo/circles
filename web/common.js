@@ -73,8 +73,8 @@ function groupColorDecorator(options, properties, variables) {
 }
 
 function circlesVisibilityDecorator(group) {
-  // hide the "other" groups
-  return (group.label != "other");
+  // hide the "other" groups; for a dataset with rings, "other" is a value of a dimension and stays visible
+  return (group.label != "other") || datasetHasRings();
 }
 
 function foamtreeVisibilityDecorator(properties, variables) {
@@ -95,6 +95,7 @@ function loadConfigFromURL() {
     groups: null,
     local: false,
     resource: null,
+    rings: null,
     show_labels: null,
     show_animations: null
   };
@@ -160,6 +161,38 @@ function escape(text) {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+// Return true if the current dataset has dimensions.
+// A page that does not load rings.js has no rings.
+function datasetHasRings() {
+  return (typeof hasRings === "function") && hasRings(current.dataset);
+}
+
+// Return the value of a group with the unit of the current metric.
+function formatWeight(value) {
+  if (datasetHasRings()) {
+    return formatValue(value, current.unit.trim());
+  }
+  return fixed(value) + current.unit;
+}
+
+// Return the share of a group in percent.
+function formatPercent(value) {
+  if (datasetHasRings()) {
+    return formatValue(value, "%");
+  }
+  return fixed(value) + " %";
+}
+
+// Return the value of a group for the properties table.
+// For a dataset with rings, a hidden plain number comes first, so that the
+// column sorts on the value.
+function tableWeight(value) {
+  if (datasetHasRings()) {
+    return "<span hidden>" + Number(value) + "</span>" + formatWeight(value);
+  }
+  return formatWeight(value);
+}
+
 
 function embed() {
   // We respin until the visualization container has non-zero area (there are race
@@ -206,24 +239,24 @@ function embed() {
 
     if (attrs.hoverGroup) {
       var group = attrs.hoverGroup;
-      var value = fixed(group.weight) + current.unit;
-      var percent = fixed(group.weight / total * 100.) + " %";
-      table.row.add([escape(group.label), value, percent]);
+      var value = formatWeight(group.weight);
+      var percent = formatPercent(group.weight / total * 100.);
+      table.row.add([escape(group.label), tableWeight(group.weight), percent]);
       attrs.label = value;
     } else if (attrs.selectedGroups.length > 0) {
       var sum = 0.;
       for (var i = 0; i < attrs.selectedGroups.length; i++) {
         var group = attrs.selectedGroups[i];
-        var value = fixed(group.weight) + current.unit;
-        var percent = fixed(group.weight / total * 100.) + " %";
+        var value = formatWeight(group.weight);
+        var percent = formatPercent(group.weight / total * 100.);
         sum += group.weight;
-        table.row.add([escape(group.label), value, percent]);
+        table.row.add([escape(group.label), tableWeight(group.weight), percent]);
         attrs.label = value;
       }
       if (attrs.selectedGroups.length > 1) {
         var label = "selected";
-        var value = fixed(sum) + current.unit;
-        var percent = fixed(sum / total * 100.) + " %";
+        var value = formatWeight(sum);
+        var percent = formatPercent(sum / total * 100.);
         $('#selected_label').text(label);
         $('#selected_value').text(value);
         $('#selected_percent').text(percent);
@@ -235,13 +268,13 @@ function embed() {
       var groups = circles.get("dataObject").groups;
       for (var i = 0; i < groups.length; i++) {
         var group = groups[i];
-        var value = fixed(group.weight) + current.unit;
-        var percent = fixed(group.weight / total * 100.) + " %";
-        table.row.add([escape(group.label), value, percent]);
+        var value = formatWeight(group.weight);
+        var percent = formatPercent(group.weight / total * 100.);
+        table.row.add([escape(group.label), tableWeight(group.weight), percent]);
       }
       var label = "total";
-      var value = fixed(total) + current.unit;
-      var percent = fixed(100.) + " %";
+      var value = formatWeight(total);
+      var percent = formatPercent(100.);
       $('#selected_label').text(label);
       $('#selected_value').text(value);
       $('#selected_percent').text(percent);
@@ -328,13 +361,18 @@ function loadAvailableMetrics() {
     var keys = Object.keys(resources[i]);
     // if you find description title name and unit use them
     if (keys.includes("description") && keys.includes("title") && keys.includes("name") && keys.includes("unit")) {
-      entry.text = resources[i].description;
+      // a dataset with rings shows the title and the unit, for example "Power (kHS23*y)"
+      if (datasetHasRings()) {
+        entry.text = resources[i].title + " (" + resources[i].unit + ")";
+      } else {
+        entry.text = resources[i].description;
+      }
       entry.value = resources[i].name;
       entry.dataset.title = resources[i].title;
       entry.dataset.unit = resources[i].unit;
       menu.add(entry);
-      if (key == config.resource) {
-        menu.selectedIndex = i;
+      if (resources[i].name == config.resource) {
+        menu.selectedIndex = menu.options.length - 1;
       }
     } else {
       for (key in resources[i]) {
@@ -349,7 +387,65 @@ function loadAvailableMetrics() {
     }
   }
 
+  updateRingsMenus();
   updateMetrics();
+}
+
+// Show the ring menus and the estimate note only for a dataset with rings.
+// The "Groups" menu is disabled for such a dataset.
+function updateRingsMenus() {
+  var form = document.getElementById("rings_form");
+  var note = document.getElementById("rings_note");
+  var groups_menu = document.getElementById("groups_menu");
+  var rings = datasetHasRings();
+  if (!rings) {
+    config.rings = null;
+  }
+  if (groups_menu !== null) {
+    groups_menu.disabled = rings;
+  }
+  if (note !== null) {
+    note.style.display = rings ? "" : "none";
+  }
+  if (form === null) {
+    return;
+  }
+  form.style.display = rings ? "inline-block" : "none";
+  if (!rings) {
+    return;
+  }
+  var order = parseRingOrder(config.rings, current.dataset);
+  config.rings = order.join(",");
+  for (var r = 0; r < RINGS_MENUS; r++) {
+    var menu = document.getElementById("ring_menu_" + r);
+    while (menu.length) {
+      menu.remove(0);
+    }
+    for (var name of current.dataset.dimensions.concat(["none"])) {
+      var entry = document.createElement("option");
+      entry.text = name;
+      entry.value = name;
+      menu.add(entry);
+    }
+    menu.value = (r < order.length) ? order[r] : "none";
+  }
+}
+
+// Number of ring menus on the page.
+var RINGS_MENUS = 4;
+
+// Set the ring order from the ring menus, then update the page.
+function updateRings() {
+  var names = [];
+  for (var r = 0; r < RINGS_MENUS; r++) {
+    var value = document.getElementById("ring_menu_" + r).value;
+    if (value !== "none") {
+      names.push(value);
+    }
+  }
+  config.rings = parseRingOrder(names.join(","), current.dataset).join(",");
+  updateRingsMenus();
+  updatePage();
 }
 
 
@@ -558,7 +654,17 @@ function compileGroups() {
 
 unassigned = [];
 
+// Return the ring labels of the module: the dimensions in the ring order for
+// a dataset with rings, else the "group" path of the module, else the label
+// of the first matching group definition.
 function findGroup(module) {
+  if (datasetHasRings()) {
+    return ringPath(module, parseRingOrder(config.rings, current.dataset));
+  }
+  if (typeof module.group === "string") {
+    return module.group.split("|");
+  }
+
   var assigned = false;
   var group = "Unassigned";
   for ([t, l, g] of current.compiled) {
@@ -633,6 +739,8 @@ function makeOrUpdateGroup(group, module) {
     entry.ratio = module.ratio;
   if (module.record && module.record !== "")
     entry.record = module.record;
+  if (module.source)
+    entry.source = module.source;
   data.groups.push(entry);
   data.weight += module[config.resource];
 }
@@ -793,7 +901,19 @@ $(document).ready(function () {
 
   circles.set("onGroupHover", function (hover) {
     if (hover.group) {
-      tooltip.innerHTML = escape(hover.group.label) + "<br>" + hover.group.weight.toFixed(1) + " " + current.unit;
+      if (datasetHasRings()) {
+        tooltip.innerHTML = escape(hover.group.label) + "<br>" + escape(formatWeight(hover.group.weight));
+        var share = shareLine(hover.group.weight, circles.get("dataObject").weight);
+        if (share !== "") {
+          tooltip.innerHTML += "<br>" + escape(share);
+        }
+        var source = sourceLine(hover.group);
+        if (source !== "") {
+          tooltip.innerHTML += "<br>" + escape(source);
+        }
+      } else {
+        tooltip.innerHTML = escape(hover.group.label) + "<br>" + hover.group.weight.toFixed(1) + " " + current.unit;
+      }
 	  if (hover.group.events !== undefined) {
         tooltip.innerHTML += "<br>" + (hover.group.events * 100.).toFixed(1) + "% events";
       }

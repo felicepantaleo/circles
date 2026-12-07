@@ -130,6 +130,17 @@
           <b>Groups</b>
           <select id="groups_menu" name="groups" onchange="updateGroups()"></select>
         </div>
+        <!-- ring order, shown only for a dataset with dimensions -->
+        <div id="rings_form" style="display:none;">
+          <b>Ring 1</b>
+          <select id="ring_menu_0" onchange="updateRings()"></select>
+          <b>Ring 2</b>
+          <select id="ring_menu_1" onchange="updateRings()"></select>
+          <b>Ring 3</b>
+          <select id="ring_menu_2" onchange="updateRings()"></select>
+          <b>Ring 4</b>
+          <select id="ring_menu_3" onchange="updateRings()"></select>
+        </div>
         <div style="display:inline-block;">
           <b>Colour style</b>
           <select id="colours_menu" name="colours" onchange="updateColours()"></select>
@@ -156,6 +167,7 @@
           <button type="button" onclick="downloadDataset()">Download dataset</button>
         </div>
       </form>
+      <p id="rings_note" style="display:none;">Module slices are estimates: replay fraction times measured CPU hours. Slices 'not profiled' and 'idle cores' are measured.</p>
       <hr/>
 
       <table id="properties" style="width:100%">
@@ -207,6 +219,7 @@
     <div id="tooltip" class="tooltip">Tooltip</div>
 
   </body>
-  <!-- Load common.js -->
+  <!-- Load rings.js and common.js -->
+  <script src="rings.js"></script>
   <script src="common.js"></script>
 </html>

@@ -1,0 +1,467 @@
+{
+ "resources": [
+  {
+   "name": "core_hours",
+   "description": "core-hours",
+   "unit": "core-h",
+   "title": "Core-hours"
+  },
+  {
+   "name": "cpu_hours",
+   "description": "CPU hours",
+   "unit": "h",
+   "title": "CPU hours"
+  },
+  {
+   "name": "khs23_years",
+   "description": "CPU power used",
+   "unit": "kHS23*y",
+   "title": "Power"
+  }
+ ],
+ "dimensions": [
+  "year",
+  "activity",
+  "era_tag",
+  "cdr_step",
+  "step",
+  "resource_type",
+  "subsystem",
+  "package",
+  "source"
+ ],
+ "ring_order": [
+  "subsystem",
+  "step",
+  "package"
+ ],
+ "total": {
+  "label": "Example offline CPU 2026 (invented values)",
+  "type": "Job",
+  "core_hours": 125095210.0123,
+  "cpu_hours": 106330928.510455,
+  "khs23_years": 149.26444217693364
+ },
+ "modules": [
+  {
+   "type": "OscarMTProducer",
+   "label": "g4SimHits",
+   "core_hours": 41200000.0,
+   "cpu_hours": 35020000.0,
+   "khs23_years": 46.99977184576774,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Run 3 MC",
+    "cdr_step": "SIM",
+    "step": "GEN-SIM",
+    "resource_type": "Tier-2",
+    "subsystem": "SIM",
+    "package": "SimG4Core/Application",
+    "source": "estimated"
+   },
+   "group": "SIM|GEN-SIM|SimG4Core/Application"
+  },
+  {
+   "type": "OscarMTProducer",
+   "label": "g4SimHits",
+   "core_hours": 9800000.0,
+   "cpu_hours": 8330000.0,
+   "khs23_years": 16.76933607118412,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Phase-2 MC",
+    "cdr_step": "SIM",
+    "step": "GEN-SIM",
+    "resource_type": "HPC",
+    "subsystem": "SIM",
+    "package": "SimG4Core/Application",
+    "source": "estimated"
+   },
+   "group": "SIM|GEN-SIM|SimG4Core/Application"
+  },
+  {
+   "type": "ExternalGeneratorFilter",
+   "label": "generator",
+   "core_hours": 12500000.0,
+   "cpu_hours": 10625000.0,
+   "khs23_years": 14.259639516313028,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Run 3 MC",
+    "cdr_step": "GEN",
+    "step": "GEN-SIM",
+    "resource_type": "Tier-2",
+    "subsystem": "Generator",
+    "package": "GeneratorInterface/Core",
+    "source": "estimated"
+   },
+   "group": "Generator|GEN-SIM|GeneratorInterface/Core"
+  },
+  {
+   "type": "MixingModule",
+   "label": "mix",
+   "core_hours": 6300000.0,
+   "cpu_hours": 5355000.0,
+   "khs23_years": 7.186858316221765,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Run 3 MC",
+    "cdr_step": "DIGI",
+    "step": "DIGI-premix",
+    "resource_type": "Tier-1",
+    "subsystem": "Mixing",
+    "package": "SimGeneral/MixingModule",
+    "source": "estimated"
+   },
+   "group": "Mixing|DIGI-premix|SimGeneral/MixingModule"
+  },
+  {
+   "type": "PreMixingModule",
+   "label": "mixData",
+   "core_hours": 8100000.0,
+   "cpu_hours": 6885000.0,
+   "khs23_years": 9.240246406570844,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Run 3 MC",
+    "cdr_step": "DIGI",
+    "step": "DIGI-premix",
+    "resource_type": "Tier-2",
+    "subsystem": "Mixing",
+    "package": "SimGeneral/PreMixingModule",
+    "source": "estimated"
+   },
+   "group": "Mixing|DIGI-premix|SimGeneral/PreMixingModule"
+  },
+  {
+   "type": "HGCalUncalibRecHitProducer",
+   "label": "HGCalUncalibRecHit",
+   "core_hours": 2400000.0,
+   "cpu_hours": 2040000.0,
+   "khs23_years": 2.737850787132101,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Phase-2 MC",
+    "cdr_step": "RECOSim",
+    "step": "RECO",
+    "resource_type": "Tier-2",
+    "subsystem": "HGCAL",
+    "package": "RecoLocalCalo/HGCalRecProducers",
+    "source": "estimated"
+   },
+   "group": "HGCAL|RECO|RecoLocalCalo/HGCalRecProducers"
+  },
+  {
+   "type": "TrackstersProducer",
+   "label": "ticlTrackstersCLUE3DHigh",
+   "core_hours": 1700000.0,
+   "cpu_hours": 1445000.0,
+   "khs23_years": 2.9089664613278576,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Phase-2 MC",
+    "cdr_step": "RECOSim",
+    "step": "RECO",
+    "resource_type": "HPC",
+    "subsystem": "HGCAL",
+    "package": "RecoHGCal/TICL",
+    "source": "estimated"
+   },
+   "group": "HGCAL|RECO|RecoHGCal/TICL"
+  },
+  {
+   "type": "MkFitProducer",
+   "label": "initialStepTrackCandidatesMkFit",
+   "core_hours": 5200000.0,
+   "cpu_hours": 4420000.0,
+   "khs23_years": 5.93201003878622,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Run 3 MC",
+    "cdr_step": "RECOSim",
+    "step": "RECO",
+    "resource_type": "Tier-1",
+    "subsystem": "Tracking",
+    "package": "RecoTracker/MkFit",
+    "source": "estimated"
+   },
+   "group": "Tracking|RECO|RecoTracker/MkFit"
+  },
+  {
+   "type": "SeedCreatorFromRegionConsecutiveHitsEDProducer",
+   "label": "initialStepSeeds",
+   "core_hours": 3900000.0,
+   "cpu_hours": 3315000.0,
+   "khs23_years": 4.4490075290896645,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "processing",
+    "era_tag": "Run 3 data",
+    "cdr_step": "RECO",
+    "step": "RECO",
+    "resource_type": "Tier-0",
+    "subsystem": "Tracking",
+    "package": "RecoTracker/TkSeedGenerator",
+    "source": "estimated"
+   },
+   "group": "Tracking|RECO|RecoTracker/TkSeedGenerator"
+  },
+  {
+   "type": "SiPixelClusterProducer",
+   "label": "siPixelClusters",
+   "core_hours": 1100000.0,
+   "cpu_hours": 935000.0,
+   "khs23_years": 1.2548482774355463,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "processing",
+    "era_tag": "Run 3 data",
+    "cdr_step": "RECO",
+    "step": "RECO",
+    "resource_type": "Tier-0",
+    "subsystem": "Tracker local",
+    "package": "RecoLocalTracker/SiPixelClusterizer",
+    "source": "estimated"
+   },
+   "group": "Tracker local|RECO|RecoLocalTracker/SiPixelClusterizer"
+  },
+  {
+   "type": "EcalUncalibRecHitProducer",
+   "label": "ecalMultiFitUncalibRecHit",
+   "core_hours": 1900000.0,
+   "cpu_hours": 1615000.0,
+   "khs23_years": 2.16746520647958,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "processing",
+    "era_tag": "Run 3 data",
+    "cdr_step": "RECO",
+    "step": "RECO",
+    "resource_type": "Tier-0",
+    "subsystem": "ECAL",
+    "package": "RecoLocalCalo/EcalRecProducers",
+    "source": "estimated"
+   },
+   "group": "ECAL|RECO|RecoLocalCalo/EcalRecProducers"
+  },
+  {
+   "type": "PFProducer",
+   "label": "particleFlowTmp",
+   "core_hours": 950000.0,
+   "cpu_hours": 807500.0,
+   "khs23_years": 1.08373260323979,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "processing",
+    "era_tag": "Run 3 data",
+    "cdr_step": "RECO",
+    "step": "RECO",
+    "resource_type": "Tier-1",
+    "subsystem": "Particle Flow",
+    "package": "RecoParticleFlow/PFProducer",
+    "source": "estimated"
+   },
+   "group": "Particle Flow|RECO|RecoParticleFlow/PFProducer"
+  },
+  {
+   "type": "PrimaryVertexProducer",
+   "label": "offlinePrimaryVertices",
+   "core_hours": 1300000.0,
+   "cpu_hours": 1105000.0,
+   "khs23_years": 1.483002509696555,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Run 3 MC",
+    "cdr_step": "RECOSim",
+    "step": "RECO",
+    "resource_type": "HLT farm",
+    "subsystem": "Vertexing",
+    "package": "RecoVertex/PrimaryVertexProducer",
+    "source": "estimated"
+   },
+   "group": "Vertexing|RECO|RecoVertex/PrimaryVertexProducer"
+  },
+  {
+   "type": "MuonIdProducer",
+   "label": "muons1stStep",
+   "core_hours": 720000.0,
+   "cpu_hours": 612000.0,
+   "khs23_years": 0.8213552361396304,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Run 3 MC",
+    "cdr_step": "RECOSim",
+    "step": "RECO",
+    "resource_type": "Tier-2",
+    "subsystem": "Muon",
+    "package": "RecoMuon/MuonIdentification",
+    "source": "estimated"
+   },
+   "group": "Muon|RECO|RecoMuon/MuonIdentification"
+  },
+  {
+   "type": "PoolOutputModule",
+   "label": "MINIAODSIMoutput",
+   "core_hours": 640000.0,
+   "cpu_hours": 544000.0,
+   "khs23_years": 0.730093543235227,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Run 3 MC",
+    "cdr_step": "Other",
+    "step": "MINIAOD",
+    "resource_type": "Tier-2",
+    "subsystem": "I/O",
+    "package": "IOPool/Output",
+    "source": "estimated"
+   },
+   "group": "I/O|MINIAOD|IOPool/Output"
+  },
+  {
+   "type": "NanoAODOutputModule",
+   "label": "NANOAODSIMoutput",
+   "core_hours": 0.0123,
+   "cpu_hours": 0.010455,
+   "khs23_years": 1.403148528405202e-08,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Run 3 MC",
+    "cdr_step": "Other",
+    "step": "NANOAOD",
+    "resource_type": "Tier-2",
+    "subsystem": "PAT/NANO",
+    "package": "PhysicsTools/NanoAOD",
+    "source": "estimated"
+   },
+   "group": "PAT/NANO|NANOAOD|PhysicsTools/NanoAOD"
+  },
+  {
+   "type": "BrandNewProducer",
+   "label": "brandNew",
+   "core_hours": 85000.0,
+   "cpu_hours": 72250.0,
+   "khs23_years": 0.09696554871092859,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Phase-2 MC",
+    "cdr_step": "RECOSim",
+    "step": "RECO",
+    "resource_type": "Tier-2",
+    "subsystem": "Unassigned",
+    "package": "Unassigned",
+    "source": "estimated"
+   },
+   "group": "Unassigned|RECO|Unassigned"
+  },
+  {
+   "type": "cmsRun",
+   "label": "analysis: cmsRun",
+   "core_hours": 15400000.0,
+   "cpu_hours": 13090000.0,
+   "khs23_years": 17.567875884097653,
+   "source": "measured",
+   "dims": {
+    "year": "2026",
+    "activity": "analysis",
+    "era_tag": "Run 3 data",
+    "cdr_step": "Analysis",
+    "step": "other",
+    "resource_type": "Tier-3",
+    "subsystem": "not profiled",
+    "package": "not profiled",
+    "source": "measured"
+   },
+   "group": "not profiled|other|not profiled"
+  },
+  {
+   "type": "not profiled",
+   "label": "not profiled",
+   "core_hours": 4300000.0,
+   "cpu_hours": 3655000.0,
+   "khs23_years": 4.905315993611682,
+   "source": "measured",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Run 2 MC",
+    "cdr_step": "SIM",
+    "step": "GEN-SIM",
+    "resource_type": "Tier-2",
+    "subsystem": "not profiled",
+    "package": "not profiled",
+    "source": "measured"
+   },
+   "group": "not profiled|GEN-SIM|not profiled"
+  },
+  {
+   "type": "idle cores",
+   "label": "idle cores",
+   "core_hours": 7600000.0,
+   "cpu_hours": 6460000.0,
+   "khs23_years": 8.66986082591832,
+   "source": "measured",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Run 3 MC",
+    "cdr_step": "Other",
+    "step": "unsplit",
+    "resource_type": "Tier-2",
+    "subsystem": "idle cores",
+    "package": "idle cores",
+    "source": "measured"
+   },
+   "group": "idle cores|unsplit|idle cores"
+  },
+  {
+   "type": "small modules",
+   "label": "small modules",
+   "core_hours": 210.0,
+   "cpu_hours": 178.5,
+   "khs23_years": 0.00023956194387405886,
+   "source": "estimated",
+   "dims": {
+    "year": "2026",
+    "activity": "production",
+    "era_tag": "Run 3 MC",
+    "cdr_step": "RECOSim",
+    "step": "RECO",
+    "resource_type": "Tier-2",
+    "subsystem": "Tracking",
+    "package": "RecoTracker/TkSeedGenerator",
+    "source": "estimated"
+   },
+   "group": "Tracking|RECO|RecoTracker/TkSeedGenerator"
+  }
+ ]
+}
